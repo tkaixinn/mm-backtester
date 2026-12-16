@@ -1,0 +1,17 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "mm_backtester"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "polars", "websockets", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "sortedcontainers", "ruff"]
+
+[tool.scikit-build]
+wheel.packages = ["python/mm_backtester"]
+cmake.build-type = "Release"
+build-dir = "build/py"   # keep compiled files between builds, so rebuilds are fast
